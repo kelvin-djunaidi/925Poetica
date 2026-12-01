@@ -25,5 +25,6 @@ npm run build      # static output in dist/
 - **Locally:** `npm run dev`, open http://localhost:4321/admin/index.html in Chrome or Edge, click
   "Work with Local Repository" and pick this `web` folder. Edits are saved straight to the files above.
 - **Online:** push this folder to a GitHub repo, set `repo:` in `public/admin/config.yml`, and deploy
-  (Netlify / Cloudflare Pages / Vercel, build `npm run build`, output `dist`). Editors sign in with GitHub
+  Pushes to main deploy to Rumahweb via `.github/workflows/deploy.yml` (FTP account rooted at public_html).
+  Editors sign in with a GitHub access token
   at `/admin/`; every save is a commit, which triggers a redeploy.
