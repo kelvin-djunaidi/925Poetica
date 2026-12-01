@@ -1,0 +1,68 @@
+---
+import SubPage from '../layouts/SubPage.astro';
+import c from '../data/connect.json';
+import site from '../data/site.json';
+---
+<SubPage title="Let's Connect" description={c.coffeeText[0]}>
+  <h1>{c.headline}</h1>
+
+  <section class="coffee grid2">
+    <h2>{c.coffeeTitle}</h2>
+    <div>
+      <div class="lede">{c.coffeeText.map((p) => <p>{p}</p>)}</div>
+      <a class="btn cta" href={c.ctaUrl}>{c.ctaLabel} <span class="arrow-ne">↗</span></a>
+      <p class="note eyebrow">{c.ctaNote}</p>
+    </div>
+  </section>
+
+  <section class="journeys grid2">
+    <div>
+      <h2>{c.journeysTitle}</h2>
+      <p class="sub">{c.journeysIntro}</p>
+    </div>
+    <ul>
+      {c.journeys.map((j) => (
+        <li>
+          <h3>{j.name}</h3>
+          <p>{j.text}</p>
+          {j.linkHref && <a class="rel mono" href={j.linkHref}>{j.linkLabel} <span aria-hidden="true">→</span></a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="where grid2">
+    <p class="eyebrow">Where we are</p>
+    <div>
+      <p class="big">{c.whereTitle}</p>
+      <p class="sub">{c.whereText}</p>
+    </div>
+  </section>
+
+  <section class="mail grid2">
+    <p class="eyebrow">Prefer to start with an email?</p>
+    <a class="big mail-link" href={`mailto:${site.email}`}>{site.email} <span class="arrow-ne">↗</span></a>
+  </section>
+</SubPage>
+
+<style>
+  h1 { font-size: clamp(44px, 8vw, 112px); line-height: 0.95; letter-spacing: -0.055em; font-weight: 400; padding: 2rem 0 4rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem 4rem; padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+  @media (max-width: 1023px) { .grid2 { grid-template-columns: 1fr; } }
+  h2 { font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: -0.015em; }
+  .lede { display: grid; gap: 1rem; font-size: 20px; line-height: 31px; color: var(--grey-light); font-weight: 300; max-width: 40rem; }
+  .cta { margin-top: 2.4rem; }
+  .note { margin-top: 1rem; }
+  .sub { margin-top: 0.8rem; color: var(--grey); }
+  .journeys ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .journeys li { padding: 1.6rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 14rem 1fr; gap: 0.5rem 2rem; }
+  @media (max-width: 767px) { .journeys li { grid-template-columns: 1fr; } }
+  h3 { font-size: 15px; font-weight: 500; }
+  .journeys li p { color: var(--grey-light); font-size: 14px; line-height: 22px; }
+  .rel { grid-column: 2; font-size: 11px; color: var(--grey); margin-top: 0.4rem; }
+  @media (max-width: 767px) { .rel { grid-column: 1; } }
+  .rel:hover { color: var(--white); }
+  .big { font-size: clamp(24px, 3vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
+  .mail-link { justify-self: start; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+  .mail-link:hover { border-color: var(--white); }
+</style>

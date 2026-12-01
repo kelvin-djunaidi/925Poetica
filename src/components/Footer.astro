@@ -1,0 +1,44 @@
+---
+import site from '../data/site.json';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+---
+<footer class:list={['footer', { full }]}>
+  <div class="left">
+    <p class="name">{site.name.toUpperCase()}</p>
+    {full && <p class="tagline">{site.tagline}</p>}
+    <p class="loc">{site.locations.toUpperCase()}</p>
+  </div>
+  <div class="right">
+    {full && <a class="email" href={`mailto:${site.email}`}>{site.email}</a>}
+    <nav class="legal">
+      <a href="/privacy">Privacy</a><span>/</span>
+      <a href="/cookies">Cookies</a><span>/</span>
+      <a href="/admin/index.html" target="_blank" rel="noopener">Admin <span class="arrow-ne">↗</span></a>
+    </nav>
+  </div>
+</footer>
+<style>
+  .footer {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem;
+    padding: 2rem 0 2.5rem; margin-top: 6rem; border-top: 1px solid var(--rule);
+    font-size: 12px; line-height: 16px; color: var(--grey);
+  }
+  .footer.full { border-top: 0; margin-top: 0; padding: 3.5rem var(--margin-home, 2.5rem) 3rem; }
+  .name { color: var(--white); font-size: 15px; letter-spacing: 0.04em; }
+  .footer:not(.full) .name { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; }
+  .left { display: flex; gap: 1.5rem; align-items: baseline; flex-wrap: wrap; }
+  .full .left { flex-direction: column; gap: 0.9rem; }
+  .tagline { max-width: 560px; font-size: 13px; line-height: 21px; color: var(--grey); }
+  .loc { font-family: var(--mono); letter-spacing: 0.08em; }
+  .full .loc { font-family: var(--sans); letter-spacing: 0.02em; }
+  .right { display: flex; flex-direction: column; align-items: flex-end; gap: 1.4rem; }
+  .email { color: var(--white); font-size: 15px; }
+  .email:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .legal { display: flex; gap: 0.6rem; }
+  .legal a:hover { color: var(--white); }
+  @media (max-width: 767px) {
+    .footer { flex-direction: column; align-items: flex-start; }
+    .right { align-items: flex-start; }
+  }
+</style>

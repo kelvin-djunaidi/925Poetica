@@ -1,0 +1,147 @@
+# Sveltia CMS configuration (Decap CMS–compatible).
+# Local editing: run `npm run dev`, open http://localhost:4321/admin/index.html in Chrome/Edge,
+# choose "Work with Local Repository" and pick the `web` folder.
+# Online editing: push this folder to GitHub and set `repo` below.
+backend:
+  name: github
+  repo: kelvin-djunaidi/925Poetica
+  branch: main
+
+site_url: https://925poetica.com
+logo_url: /logo-925-poetica.png
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{order}} · {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: order, label: "Position in grid (lower = earlier)", widget: number, value_type: int, default: 999 }
+      - { name: year, label: Year, widget: string, required: false }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: summary, label: "Short summary (SEO, fallback text)", widget: text, required: false }
+      - { name: medium, label: Medium, widget: string, required: false }
+      - { name: credits, label: Credits, widget: string, required: false }
+      - { name: exhibition, label: Exhibition, widget: string, required: false }
+      - { name: documentationUrl, label: "Documentation link", widget: string, required: false }
+      - { name: cover, label: "Cover image (shown on grid hover)", widget: image, required: false }
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: "Alt text", widget: string, required: false }
+          - { name: caption, label: Caption, widget: string, required: false }
+      - { name: draft, label: "Draft (hidden on live site)", widget: boolean, default: false, required: false }
+      - { name: body, label: Description, widget: markdown, required: false }
+
+  - name: research
+    label: Research
+    label_singular: Research entry
+    folder: src/content/research
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{order}} · {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: order, label: "Position (lower = earlier)", widget: number, value_type: int, default: 999 }
+      - name: categories
+        label: Categories
+        widget: select
+        multiple: true
+        options: [Writings, Encounters, Experiments, Field Notes, Conversations]
+      - { name: summary, label: Summary, widget: text, required: false }
+      - { name: meta, label: "Meta line (authors, venue, year…)", widget: list, required: false }
+      - { name: doi, label: "DOI (e.g. 10.1007/…)", widget: string, required: false }
+      - { name: url, label: "External link", widget: string, required: false }
+      - { name: urlLabel, label: "External link label", widget: string, required: false }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: imageAlt, label: "Image alt text", widget: string, required: false }
+      - { name: imageCaption, label: "Image caption", widget: string, required: false }
+      - { name: status, label: Status, widget: string, required: false }
+      - { name: timeline, label: Timeline, widget: string, required: false }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: context, label: "Institutional context", widget: text, required: false }
+      - name: related
+        label: "Related works"
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: "Label (e.g. Related Project)", widget: string }
+          - { name: title, label: Title, widget: string }
+          - { name: href, label: "Link (e.g. /projects/void)", widget: string }
+          - { name: note, label: Note, widget: string, required: false }
+      - { name: draft, label: "Draft (hidden on live site)", widget: boolean, default: false, required: false }
+      - { name: body, label: "Full text (leave empty to link out to DOI/URL instead of a page)", widget: markdown, required: false }
+
+  - name: settings
+    label: Site pages
+    files:
+      - name: site
+        label: "Site settings"
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: tagline, label: Tagline, widget: text }
+          - { name: locations, label: "Locations line", widget: string }
+          - { name: city, label: City, widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: foundation, label: Foundation, widget: string }
+      - name: about
+        label: About
+        file: src/data/about.json
+        fields:
+          - { name: headline, label: Headline, widget: string }
+          - { name: intro, label: "Intro paragraphs", widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - name: people
+            label: People
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: "Personal link", widget: string, required: false }
+              - { name: bio, label: Bio, widget: text }
+          - name: foundation
+            label: Foundation
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: text, label: Text, widget: text }
+      - name: connect
+        label: "Let's Connect"
+        file: src/data/connect.json
+        fields:
+          - { name: headline, label: Headline, widget: string }
+          - { name: coffeeTitle, label: "Coffee title", widget: string }
+          - { name: coffeeText, label: "Coffee paragraphs", widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - { name: ctaLabel, label: "Button label", widget: string }
+          - { name: ctaUrl, label: "Button link", widget: string }
+          - { name: ctaNote, label: "Button note", widget: string }
+          - { name: journeysTitle, label: "Journeys title", widget: string }
+          - { name: journeysIntro, label: "Journeys intro", widget: string }
+          - name: journeys
+            label: "Shared journeys"
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: linkLabel, label: "Link label", widget: string, required: false }
+              - { name: linkHref, label: "Link", widget: string, required: false }
+          - { name: whereTitle, label: "Where we are — cities", widget: string }
+          - { name: whereText, label: "Where we are — text", widget: string }
+
+  - name: pages
+    label: "Legal pages"
+    folder: src/content/pages
+    create: false
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: body, label: Body, widget: markdown }

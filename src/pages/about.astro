@@ -1,0 +1,48 @@
+---
+import SubPage from '../layouts/SubPage.astro';
+import about from '../data/about.json';
+---
+<SubPage title="About" description={about.intro[0]}>
+  <div class="layout">
+    <aside class="side">
+      <img class="logo-img" src="/logo-925-poetica.png" alt="925 Poetica" />
+    </aside>
+    <div>
+      <p class="eyebrow">About</p>
+      <h1>{about.headline}</h1>
+      <div class="intro">{about.intro.map((p) => <p>{p}</p>)}</div>
+
+      <section class="row" id="people">
+        <h2 class="eyebrow">People</h2>
+        <ul>
+          {about.people.map((p) => (
+            <li>
+              <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name} <span class="arrow-ne muted">↗</span></a> : p.name}</h3>
+              <p>{p.bio}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="row" id="foundation">
+        <h2 class="eyebrow">Foundation</h2>
+        <ul><li><h3>{about.foundation.name}</h3><p>{about.foundation.text}</p></li></ul>
+      </section>
+    </div>
+  </div>
+</SubPage>
+
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4rem; padding-top: 3rem; }
+  @media (max-width: 1023px) { .layout { grid-template-columns: 1fr; gap: 1rem; } .side { max-width: 200px; } }
+  .side img { width: 100%; max-width: 310px; aspect-ratio: 1; object-fit: contain; }
+  h1 { margin-top: 1.4rem; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.05; font-weight: 400; letter-spacing: -0.045em; }
+  .intro { margin-top: 2.6rem; display: grid; gap: 1.3rem; font-size: 18px; line-height: 28px; color: var(--grey-light); font-weight: 300; }
+  .row { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--rule); }
+  @media (max-width: 639px) { .row { grid-template-columns: 1fr; } }
+  .row h2 { font-size: 12px; }
+  .row ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4rem; }
+  h3 { font-size: 15px; font-weight: 500; }
+  h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .row p { margin-top: 0.5rem; font-size: 12.5px; line-height: 20px; color: var(--grey-light); max-width: 34rem; }
+</style>

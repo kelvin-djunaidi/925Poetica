@@ -1,0 +1,82 @@
+---
+import site from '../data/site.json';
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/', label: 'Projects' },
+  { href: '/research', label: 'Research' },
+  { href: '/connect', label: "Let's Connect" },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<div id="drawer" class="drawer" aria-hidden="true">
+  <div class="backdrop" data-menu-close></div>
+  <aside class="panel" aria-label="Site navigation">
+    <button type="button" class="close" data-menu-close aria-label="Close navigation">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 2 28 28M28 2 2 28" stroke="currentColor" stroke-width="1.5" /></svg>
+    </button>
+    <nav class="primary">
+      {links.map((l) => (
+        <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="contact">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <p>{site.city}</p>
+    </div>
+    <div class="legal">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/cookies">Cookie Policy</a>
+      <a href="/admin/index.html" target="_blank" rel="noopener">Admin <span class="arrow-ne">↗</span></a>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .drawer { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+  .backdrop { position: absolute; inset: 0; }
+  .panel {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: min(100%, 400px);
+    background: var(--black);
+    padding: 4.5rem 3rem 2.5rem;
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.4s var(--ease);
+  }
+  @media (max-width: 767px) { .panel { width: 100%; padding: 4.5rem var(--margin) 2rem; } }
+  :global(body.drawer-open) .drawer { pointer-events: auto; }
+  :global(body.drawer-open) .panel { transform: none; }
+  .close { position: absolute; top: 3.5rem; right: 3rem; color: var(--white); }
+  .close:hover { transform: rotate(90deg); transition: transform 0.25s var(--ease); }
+  .primary { margin-top: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+  .primary a { font-size: 34px; line-height: 46px; font-weight: 500; letter-spacing: -0.02em; color: var(--white); transition: color 0.15s, padding 0.2s var(--ease); }
+  .primary a:hover, .primary a[aria-current] { padding-left: 0.6rem; }
+  .primary:hover a:not(:hover) { color: var(--grey); }
+  .contact { margin-top: 5rem; font-size: 18px; line-height: 30px; }
+  .contact p { color: var(--grey-light); }
+  .contact a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .legal { margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1rem; font-size: 15px; color: var(--grey-light); }
+  .legal a:hover { color: var(--white); }
+</style>
+
+<script>
+  const body = document.body;
+  const drawer = document.getElementById('drawer')!;
+  const openers = document.querySelectorAll<HTMLElement>('[data-menu-open]');
+  let lastFocus: HTMLElement | null = null;
+  function setOpen(open: boolean) {
+    body.classList.toggle('drawer-open', open);
+    body.classList.toggle('no-scroll', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    openers.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    if (open) {
+      lastFocus = document.activeElement as HTMLElement;
+      drawer.querySelector<HTMLElement>('.close')?.focus();
+    } else lastFocus?.focus();
+  }
+  openers.forEach((b) => b.addEventListener('click', () => setOpen(true)));
+  drawer.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && body.classList.contains('drawer-open')) setOpen(false);
+  });
+</script>

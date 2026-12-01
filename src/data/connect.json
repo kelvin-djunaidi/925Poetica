@@ -1,0 +1,21 @@
+{
+  "headline": "Let's Connect.",
+  "coffeeTitle": "Coffee & a chat?",
+  "coffeeText": [
+    "We believe ideas are never entirely our own. Sometimes, they find their form in the minds of others.",
+    "An unfinished idea? A shared curiosity? Something you'd like to explore together?",
+    "We'd love to hear from you."
+  ],
+  "ctaLabel": "Let's have a coffee",
+  "ctaUrl": "mailto:info@925poetica.com?subject=Coffee%20%26%20a%20chat",
+  "ctaNote": "No formal proposal needed.",
+  "journeysTitle": "Shared Journeys.",
+  "journeysIntro": "People we've met, paths we've crossed, and ideas we've shaped together.",
+  "journeys": [
+    { "name": "Politecnico di Milano", "text": "Doctoral research collaborations in spatial humanities, relational exhibition design, and digital heritage reactivation.", "linkLabel": "Related Research: Exhibition Design as Relational Practice", "linkHref": "/research/exhibition-design-as-relational-practice" },
+    { "name": "Sinrilik Cultural Practitioners", "text": "Community co-authoring workshops exploring oral storytelling rituals, tactile memories, and sonic heritage restoration.", "linkLabel": "Related Project: Datu Museng Performative Encounters", "linkHref": "/research/datu-museng-sinrilik" },
+    { "name": "Fort Rotterdam Artistic Residency", "text": "Site-responsive sound interventions and situated digital walking tours interrogating colonial architecture.", "linkLabel": "Related Project: Mis-Guided Walk Tour", "linkHref": "/projects/mis-guided-walk-tour" }
+  ],
+  "whereTitle": "Jakarta / Bandung / Milan",
+  "whereText": "Based across three cities, working across geographies."
+}

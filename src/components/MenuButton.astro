@@ -1,0 +1,12 @@
+---
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<button type="button" class:list={['menu-btn', cls]} data-menu-open aria-label="Open navigation" aria-controls="drawer" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<style>
+  .menu-btn { width: 46px; height: 30px; display: flex; flex-direction: column; justify-content: space-between; padding: 0; }
+  .menu-btn span { display: block; height: 1.5px; width: 100%; background: var(--white); transition: transform 0.2s var(--ease); }
+  .menu-btn:hover span:nth-child(2) { transform: translateX(6px); }
+</style>

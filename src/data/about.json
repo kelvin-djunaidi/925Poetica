@@ -1,0 +1,18 @@
+{
+  "headline": "A hybrid lab where digital poetics meet spatial politics.",
+  "intro": [
+    "925 Poetica is an interdisciplinary art collective and artistic research lab based in Bandung, Indonesia.",
+    "Working across physical and virtual spaces, our practice explores relationships between bodies, technology, spatial politics, cultural heritage and embodied memory.",
+    "Through artistic production, computational arts, spatial storytelling and collaborative research, we explore alternative ways of experiencing, interpreting and inhabiting the world."
+  ],
+  "people": [
+    { "name": "Dea Widya", "url": "", "bio": "Architect and spatial researcher working at the intersections of exhibition histories, institutional memory, and spatial politics across Southeast Asia." },
+    { "name": "Kelvin Djunaidi", "url": "", "bio": "Computational artist and sound researcher investigating algorithmic listening, sonic ecologies, and generative spatial composition." },
+    { "name": "Member 03", "url": "", "bio": "Interdisciplinary researcher and archivist focusing on post-colonial media ecologies, tactile memory, and open-access archival infrastructure within contemporary Indonesian art networks." },
+    { "name": "Member 04", "url": "", "bio": "Creative technologist and spatial audio engineer working with physical computing, multichannel sound propagation, and site-specific acoustic interventions." }
+  ],
+  "foundation": {
+    "name": "Yayasan Tiga Titik Ruang",
+    "text": "925 Poetica operates under the legal umbrella of Yayasan Tiga Titik Ruang, an Indonesian foundation that provides the institutional and administrative framework for its artistic, research, and collaborative activities."
+  }
+}

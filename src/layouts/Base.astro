@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import Drawer from '../components/Drawer.astro';
+import site from '../data/site.json';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.tagline } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Living Archive`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/logo-925-poetica.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <div id="viewport" class="viewport"><slot /></div>
+    <Drawer />
+    <style>
+      .viewport { transition: opacity 0.35s var(--ease); }
+      :global(body.drawer-open) .viewport { opacity: 0.35; }
+    </style>
+  </body>
+</html>
